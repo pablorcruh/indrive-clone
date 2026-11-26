@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.navigation.NavHostController
+import ec.com.pablorcruh.indriveapp.presentation.screens.auth.login.components.Login
 import ec.com.pablorcruh.indriveapp.presentation.screens.auth.login.components.LoginContent
 
 @Composable
@@ -17,4 +18,5 @@ fun LoginScreen(
     ) {paddingValues ->
         LoginContent(navHostController, paddingValues)
     }
+    Login()
 }

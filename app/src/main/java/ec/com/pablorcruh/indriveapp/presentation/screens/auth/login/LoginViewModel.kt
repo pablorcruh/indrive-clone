@@ -5,16 +5,26 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import ec.com.pablorcruh.indriveapp.domain.model.AuthResponse
+import ec.com.pablorcruh.indriveapp.domain.usecases.auth.AuthUseCases
+import ec.com.pablorcruh.indriveapp.domain.util.Resource
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class LoginViewModel @Inject constructor(): ViewModel() {
+class LoginViewModel @Inject constructor(
+    private val authUseCases: AuthUseCases
+): ViewModel() {
 
     var state by mutableStateOf(LoginState())
         private set
 
     var errorMessage by mutableStateOf("")
+
+    var loginResponse by mutableStateOf<Resource<AuthResponse>?>(null)
+        private set
 
     fun onEmailInput(email: String){
         state = state.copy(email = email)
@@ -24,9 +34,14 @@ class LoginViewModel @Inject constructor(): ViewModel() {
         state = state.copy(password = password)
     }
 
-    fun onLoginSubmit(){
+    fun onLoginSubmit() = viewModelScope.launch{
         if(isValidForm()){
-
+            loginResponse = Resource.Loading
+            val result = authUseCases.login(
+                state.email,
+                state.password
+            )
+            loginResponse = result
         }
     }
 

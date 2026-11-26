@@ -5,20 +5,33 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import ec.com.pablorcruh.indriveapp.domain.model.AuthResponse
+import ec.com.pablorcruh.indriveapp.domain.usecases.auth.AuthUseCases
+import ec.com.pablorcruh.indriveapp.domain.util.Resource
+import ec.com.pablorcruh.indriveapp.presentation.screens.auth.register.mapper.toUser
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class RegisterViewModel @Inject constructor() : ViewModel(){
+class RegisterViewModel @Inject constructor(
+    private val authUseCases: AuthUseCases
+) : ViewModel(){
 
     var state by mutableStateOf(RegisterState())
         private set
 
     var errorMessage by mutableStateOf("")
 
-    fun register(){
-        if(isValidForm()){
+    var registerResponse by mutableStateOf<Resource<AuthResponse>?>(null)
+        private set
 
+    fun register() =  viewModelScope.launch{
+        if(isValidForm()){
+            registerResponse = Resource.Loading
+            val result = authUseCases.register(state.toUser())
+            registerResponse = result
         }
     }
 

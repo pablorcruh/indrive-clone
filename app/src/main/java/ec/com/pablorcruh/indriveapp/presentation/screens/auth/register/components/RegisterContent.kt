@@ -199,7 +199,9 @@ fun RegisterContent(
                 DefaultButton(
                     modifier = Modifier,
                     text = "Crear Usuario",
-                    onClick = {}
+                    onClick = {
+                        viewModel.register()
+                    }
                 )
                 Spacer(modifier = Modifier.height(15.dp))
                 Row(
