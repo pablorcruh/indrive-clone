@@ -1,5 +1,6 @@
 package ec.com.pablorcruh.indriveapp.presentation.navigation.screen.client.home
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -9,7 +10,6 @@ import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material3.DrawerState
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -31,13 +31,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.rememberNavController
+import ec.com.pablorcruh.indriveapp.presentation.navigation.graph.client.ClientNavGraph
 import ec.com.pablorcruh.indriveapp.presentation.screens.client.ClientScreen
 import ec.com.pablorcruh.indriveapp.presentation.util.NavigationItem
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ClientHomeScreen(navHostController: NavHostController){
+fun ClientHomeScreen(navHostController: NavHostController = rememberNavController()){
 
     val items = listOf(
         NavigationItem(
@@ -118,9 +120,10 @@ fun ClientHomeScreen(navHostController: NavHostController){
                 )
             }
         ){ paddingValues ->
-            Text(
-                modifier = Modifier.padding(paddingValues),
-                text = "Client Home Screen")
+            Box(
+                modifier = Modifier.padding(paddingValues)){
+                ClientNavGraph(navHostController)
+            }
         }
     }
 }
