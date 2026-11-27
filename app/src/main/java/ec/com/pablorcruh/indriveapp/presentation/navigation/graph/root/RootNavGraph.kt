@@ -5,6 +5,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import ec.com.pablorcruh.indriveapp.presentation.navigation.Graph
 import ec.com.pablorcruh.indriveapp.presentation.navigation.graph.auth.AuthNavGraph
+import ec.com.pablorcruh.indriveapp.presentation.navigation.graph.client.ClientNavGraph
 
 @Composable
 fun RootNavGraph(navController: NavHostController) {

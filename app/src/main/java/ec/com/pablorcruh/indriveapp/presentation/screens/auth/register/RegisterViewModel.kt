@@ -39,9 +39,15 @@ class RegisterViewModel @Inject constructor(
         state = state.copy(name = name)
     }
 
+    fun saveSession(authResponse: AuthResponse) = viewModelScope.launch {
+        authUseCases.saveSession(authResponse)
+    }
+
     fun onLastNameInput(lastName: String){
         state = state.copy(lastName = lastName)
     }
+
+
 
     fun onEmailInput(email: String){
         state = state.copy(email = email)

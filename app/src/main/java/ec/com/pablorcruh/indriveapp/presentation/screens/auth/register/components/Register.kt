@@ -4,12 +4,15 @@ import android.widget.Toast
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.navigation.NavHostController
 import ec.com.pablorcruh.indriveapp.domain.util.Resource
 import ec.com.pablorcruh.indriveapp.presentation.components.DefaultProgressBar
+import ec.com.pablorcruh.indriveapp.presentation.navigation.Graph
 import ec.com.pablorcruh.indriveapp.presentation.screens.auth.register.RegisterViewModel
 
 @Composable
 fun Register(
+    navHostController: NavHostController,
     viewModel: RegisterViewModel = hiltViewModel()
 ){
     val context = LocalContext.current
@@ -18,7 +21,12 @@ fun Register(
             DefaultProgressBar()
         }
         is Resource.Success -> {
-            Toast.makeText(context, "Registro Exitoso", Toast.LENGTH_LONG).show()
+            viewModel.saveSession(response.data)
+            navHostController.navigate(Graph.CLIENT){
+                popUpTo(Graph.CLIENT){
+                    inclusive = true
+                }
+            }
         }
 
         is Resource.Failure -> {

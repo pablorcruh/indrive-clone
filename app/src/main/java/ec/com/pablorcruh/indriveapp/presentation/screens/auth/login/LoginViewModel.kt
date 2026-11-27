@@ -57,6 +57,9 @@ class LoginViewModel @Inject constructor(
     fun getSessionData() = viewModelScope.launch{
         authUseCases.getSession().collect(){data ->
             Log.d("LoginViewModel", "Datos de Sesison: ${data}")
+            if(!data.token.isNullOrBlank()){
+                loginResponse = Resource.Success(data)
+            }
         }
     }
     fun isValidForm(): Boolean{

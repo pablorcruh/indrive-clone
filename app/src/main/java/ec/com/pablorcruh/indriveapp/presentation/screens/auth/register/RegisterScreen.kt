@@ -14,7 +14,7 @@ fun RegisterScreen(navHostController: NavHostController){
     Scaffold() {paddingValues ->
         RegisterContent(navHostController, paddingValues)
     }
-    Register()
+    Register(navHostController)
 }
 
 @Preview

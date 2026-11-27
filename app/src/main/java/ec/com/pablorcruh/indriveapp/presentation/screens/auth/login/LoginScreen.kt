@@ -18,5 +18,5 @@ fun LoginScreen(
     ) {paddingValues ->
         LoginContent(navHostController, paddingValues)
     }
-    Login()
+    Login(navHostController)
 }
