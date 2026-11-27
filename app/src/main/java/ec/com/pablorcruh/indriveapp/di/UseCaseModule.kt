@@ -6,8 +6,10 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import ec.com.pablorcruh.indriveapp.domain.repository.AuthRepository
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.AuthUseCases
+import ec.com.pablorcruh.indriveapp.domain.usecases.auth.GetSessionUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.LoginUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.RegisterUseCase
+import ec.com.pablorcruh.indriveapp.domain.usecases.auth.SaveSessionUseCase
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -18,6 +20,8 @@ object UseCaseModule {
         authRepository: AuthRepository
     ) = AuthUseCases(
         login = LoginUseCase(authRepository),
-        register = RegisterUseCase(authRepository)
+        register = RegisterUseCase(authRepository),
+        saveSession = SaveSessionUseCase(authRepository),
+        getSession = GetSessionUseCase(authRepository)
     )
 }

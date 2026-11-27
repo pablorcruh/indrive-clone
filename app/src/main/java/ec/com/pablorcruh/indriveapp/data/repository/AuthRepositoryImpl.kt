@@ -1,6 +1,7 @@
 package ec.com.pablorcruh.indriveapp.data.repository
 
 import android.util.Log
+import ec.com.pablorcruh.indriveapp.data.datasource.local.datastore.LocalDatastore
 import ec.com.pablorcruh.indriveapp.data.datasource.remote.service.AuthService
 import ec.com.pablorcruh.indriveapp.data.datasource.remote.service.dto.LoginRequest
 import ec.com.pablorcruh.indriveapp.data.datasource.remote.service.dto.RegisterRequest
@@ -10,10 +11,12 @@ import ec.com.pablorcruh.indriveapp.domain.model.User
 import ec.com.pablorcruh.indriveapp.domain.repository.AuthRepository
 import ec.com.pablorcruh.indriveapp.domain.util.ErrorHelper
 import ec.com.pablorcruh.indriveapp.domain.util.Resource
+import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
 class AuthRepositoryImpl @Inject constructor(
-    private val authService: AuthService
+    private val authService: AuthService,
+    private val localDataStore: LocalDatastore
 ): AuthRepository {
 
     override suspend fun login(
@@ -54,4 +57,14 @@ class AuthRepositoryImpl @Inject constructor(
             Resource.Failure(e.message ?: "Error desconocido")
         } as Resource<AuthResponse>
     }
+
+    override suspend fun saveSession(authResponse: AuthResponse) {
+        localDataStore.save(authResponse)
+    }
+
+    override suspend fun logout() {
+        localDataStore.delete()
+    }
+
+    override fun getSessionData(): Flow<AuthResponse> = localDataStore.getData()
 }

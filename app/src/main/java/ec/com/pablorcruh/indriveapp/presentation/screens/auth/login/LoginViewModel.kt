@@ -1,5 +1,6 @@
 package ec.com.pablorcruh.indriveapp.presentation.screens.auth.login
 
+import android.util.Log
 import android.util.Patterns
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,6 +27,10 @@ class LoginViewModel @Inject constructor(
     var loginResponse by mutableStateOf<Resource<AuthResponse>?>(null)
         private set
 
+    init{
+        getSessionData()
+    }
+
     fun onEmailInput(email: String){
         state = state.copy(email = email)
     }
@@ -45,6 +50,15 @@ class LoginViewModel @Inject constructor(
         }
     }
 
+    fun saveSession(authResponse: AuthResponse) = viewModelScope.launch {
+        authUseCases.saveSession(authResponse)
+    }
+
+    fun getSessionData() = viewModelScope.launch{
+        authUseCases.getSession().collect(){data ->
+            Log.d("LoginViewModel", "Datos de Sesison: ${data}")
+        }
+    }
     fun isValidForm(): Boolean{
         errorMessage = ""
         if(state.email.isEmpty()){

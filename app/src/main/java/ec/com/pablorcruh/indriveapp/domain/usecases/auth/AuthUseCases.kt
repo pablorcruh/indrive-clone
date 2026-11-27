@@ -2,5 +2,7 @@ package ec.com.pablorcruh.indriveapp.domain.usecases.auth
 
 data class AuthUseCases(
     val login: LoginUseCase,
-    val register: RegisterUseCase
+    val register: RegisterUseCase,
+    val saveSession: SaveSessionUseCase,
+    val getSession: GetSessionUseCase
 )
