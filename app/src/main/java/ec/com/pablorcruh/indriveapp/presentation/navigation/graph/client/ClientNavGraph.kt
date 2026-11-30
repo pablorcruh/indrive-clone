@@ -5,8 +5,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import ec.com.pablorcruh.indriveapp.presentation.navigation.Graph
-import ec.com.pablorcruh.indriveapp.presentation.navigation.screen.client.home.ClientHomeScreen
-import ec.com.pablorcruh.indriveapp.presentation.screens.client.ClientScreen
+import ec.com.pablorcruh.indriveapp.presentation.navigation.graph.profile.ProfileNavGraph
+import ec.com.pablorcruh.indriveapp.presentation.navigation.screen.client.ClientScreen
 import ec.com.pablorcruh.indriveapp.presentation.screens.client.mapSearcher.ClientMapSearcherScreen
 import ec.com.pablorcruh.indriveapp.presentation.screens.profile.info.ProfileInfoScreen
 
@@ -17,11 +17,10 @@ fun ClientNavGraph(navHostController: NavHostController){
         route = Graph.CLIENT,
         startDestination = ClientScreen.MapSearcher.route
     ){
-        composable(route = ClientScreen.Profile.route) {
-            ProfileInfoScreen(navHostController = navHostController)
-        }
+
         composable(route = ClientScreen.MapSearcher.route){
             ClientMapSearcherScreen(navHostController = navHostController)
         }
+        ProfileNavGraph(navHostController)
     }
 }

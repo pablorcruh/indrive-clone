@@ -1,4 +1,4 @@
-package ec.com.pablorcruh.indriveapp.presentation.navigation.screen.client.home
+package ec.com.pablorcruh.indriveapp.presentation.screens.client.home
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
@@ -32,8 +32,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import ec.com.pablorcruh.indriveapp.presentation.navigation.Graph
 import ec.com.pablorcruh.indriveapp.presentation.navigation.graph.client.ClientNavGraph
-import ec.com.pablorcruh.indriveapp.presentation.screens.client.ClientScreen
+import ec.com.pablorcruh.indriveapp.presentation.navigation.screen.client.ClientScreen
 import ec.com.pablorcruh.indriveapp.presentation.util.NavigationItem
 import kotlinx.coroutines.launch
 
@@ -50,7 +51,7 @@ fun ClientHomeScreen(navHostController: NavHostController = rememberNavControlle
         ),
         NavigationItem(
             title = "Perfil de usuario",
-            route = ClientScreen.Profile.route,
+            route = Graph.PROFILE,
             selectedIcon = Icons.Filled.Person,
             unSelectedIcon = Icons.Outlined.Person
         )

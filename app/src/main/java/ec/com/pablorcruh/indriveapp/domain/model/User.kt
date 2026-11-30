@@ -1,5 +1,6 @@
 package ec.com.pablorcruh.indriveapp.domain.model
 
+import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import java.io.Serializable
 
@@ -33,4 +34,11 @@ data class User(
     @SerializedName("password")
     val password: String? = null
 
-): Serializable
+): Serializable{
+    fun toJson(): String = Gson().toJson(User(
+        name = name ,
+        lastname = lastname,
+        email = email,
+        phone = phone
+    ))
+}

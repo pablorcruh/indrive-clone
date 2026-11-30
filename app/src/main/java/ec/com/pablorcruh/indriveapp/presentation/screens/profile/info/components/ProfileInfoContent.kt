@@ -1,4 +1,4 @@
-package ec.com.pablorcruh.indriveapp.presentation.screens.profile.components
+package ec.com.pablorcruh.indriveapp.presentation.screens.profile.info.components
 
 import android.app.Activity
 import android.content.Intent
@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,14 +16,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.ExitToApp
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -33,7 +30,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -46,6 +42,7 @@ import coil3.compose.AsyncImage
 import ec.com.pablorcruh.indriveapp.MainActivity
 import ec.com.pablorcruh.indriveapp.R
 import ec.com.pablorcruh.indriveapp.presentation.components.DefaultIconButton
+import ec.com.pablorcruh.indriveapp.presentation.navigation.screen.profile.ProfileScreen
 import ec.com.pablorcruh.indriveapp.presentation.screens.profile.info.ProfileInfoViewModel
 import ec.com.pablorcruh.indriveapp.ui.theme.IndriveappTheme
 
@@ -87,7 +84,11 @@ fun ProfileInfoContent(navHostController: NavHostController,
                 title = "EDITAR TEXTO",
                 icon = Icons.Default.Edit,
                 onClick = {
-
+                    if(viewModel.user != null){
+                        navHostController.navigate(
+                            route = ProfileScreen.ProfileUpdate.passUser(viewModel.user!!.toJson())
+                        )
+                    }
                 }
             )
             Spacer(modifier = Modifier.height(20.dp))
