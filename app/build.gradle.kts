@@ -84,4 +84,7 @@ dependencies {
     implementation(libs.moshi.android)
     implementation(libs.moshi.kotlin)
     implementation(libs.datastore)
+
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network)
 }

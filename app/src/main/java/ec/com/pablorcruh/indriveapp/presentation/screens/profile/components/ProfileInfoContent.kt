@@ -29,19 +29,26 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
+import coil3.compose.AsyncImage
 import ec.com.pablorcruh.indriveapp.R
 import ec.com.pablorcruh.indriveapp.presentation.components.DefaultIconButton
+import ec.com.pablorcruh.indriveapp.presentation.screens.profile.info.ProfileInfoViewModel
 import ec.com.pablorcruh.indriveapp.ui.theme.IndriveappTheme
 
 @Composable
-fun ProfileInfoContent(navHostController: NavHostController, paddingValues: PaddingValues){
+fun ProfileInfoContent(navHostController: NavHostController,
+                       paddingValues: PaddingValues,
+                       viewModel: ProfileInfoViewModel = hiltViewModel()
+){
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -99,22 +106,30 @@ fun ProfileInfoContent(navHostController: NavHostController, paddingValues: Padd
                         .size(115.dp)
                         .clip(CircleShape)
                 ){
-                    Image(
-                        painter= painterResource(R.drawable.user_image),
-                        contentDescription = null
-                    )
+                    if(!viewModel.user?.image.isNullOrBlank()){
+                        AsyncImage(
+                            model=viewModel.user?.image,
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop
+                        )
+                    }else{
+                        Image(
+                            painter= painterResource(R.drawable.user_image),
+                            contentDescription = null
+                        )
+                    }
                 }
                 Text(
-                    text = "Nombre de Usuario",
+                    text = "${viewModel.user?.name} ${viewModel.user?.lastname}",
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "email@gmail.com",
+                    text = viewModel.user?.email ?: "",
                     fontSize = 16.sp,
                 )
                 Text(
-                    text = "+54582291929",
+                    text = viewModel.user?.phone ?: "",
                     fontSize = 16.sp,
                 )
             }
