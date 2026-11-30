@@ -8,6 +8,7 @@ import ec.com.pablorcruh.indriveapp.domain.repository.AuthRepository
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.AuthUseCases
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.GetSessionUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.LoginUseCase
+import ec.com.pablorcruh.indriveapp.domain.usecases.auth.LogoutUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.RegisterUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.SaveSessionUseCase
 
@@ -22,6 +23,7 @@ object UseCaseModule {
         login = LoginUseCase(authRepository),
         register = RegisterUseCase(authRepository),
         saveSession = SaveSessionUseCase(authRepository),
-        getSession = GetSessionUseCase(authRepository)
+        getSession = GetSessionUseCase(authRepository),
+        logout = LogoutUseCase(authRepository)
     )
 }

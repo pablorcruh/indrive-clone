@@ -1,6 +1,7 @@
 package ec.com.pablorcruh.indriveapp.presentation.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -25,11 +26,15 @@ import androidx.compose.ui.unit.sp
 fun DefaultIconButton(
     modifier: Modifier = Modifier,
     title: String,
-    icon: ImageVector
+    icon: ImageVector,
+    onClick: ()-> Unit
 ){
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .clickable{
+                onClick()
+            }
             .padding(start = 20.dp),
         verticalAlignment = Alignment.CenterVertically,
     ){

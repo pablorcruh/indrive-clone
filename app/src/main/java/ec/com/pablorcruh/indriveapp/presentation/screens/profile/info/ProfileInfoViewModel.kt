@@ -29,4 +29,7 @@ class ProfileInfoViewModel @Inject constructor(
         }
     }
 
+    fun logout() = viewModelScope.launch {
+        authUseCases.logout()
+    }
 }

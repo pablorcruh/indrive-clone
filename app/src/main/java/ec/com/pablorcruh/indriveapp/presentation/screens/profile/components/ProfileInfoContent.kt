@@ -1,5 +1,8 @@
 package ec.com.pablorcruh.indriveapp.presentation.screens.profile.components
 
+import android.app.Activity
+import android.content.Intent
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +33,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -39,6 +43,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import coil3.compose.AsyncImage
+import ec.com.pablorcruh.indriveapp.MainActivity
 import ec.com.pablorcruh.indriveapp.R
 import ec.com.pablorcruh.indriveapp.presentation.components.DefaultIconButton
 import ec.com.pablorcruh.indriveapp.presentation.screens.profile.info.ProfileInfoViewModel
@@ -49,6 +54,9 @@ fun ProfileInfoContent(navHostController: NavHostController,
                        paddingValues: PaddingValues,
                        viewModel: ProfileInfoViewModel = hiltViewModel()
 ){
+
+    val activity = LocalActivity.current as? Activity
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -77,13 +85,21 @@ fun ProfileInfoContent(navHostController: NavHostController,
             DefaultIconButton(
                 modifier = Modifier,
                 title = "EDITAR TEXTO",
-                icon = Icons.Default.Edit
+                icon = Icons.Default.Edit,
+                onClick = {
+
+                }
             )
             Spacer(modifier = Modifier.height(20.dp))
             DefaultIconButton(
                 modifier = Modifier,
                 title = "CERRAR SESION",
-                icon = Icons.Default.ExitToApp
+                icon = Icons.Default.ExitToApp,
+                onClick = {
+                    viewModel.logout()
+                    activity?.finish()
+                    activity?.startActivity(Intent(activity, MainActivity::class.java))
+                }
             )
         }
         Card(
