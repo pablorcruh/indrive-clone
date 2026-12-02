@@ -81,7 +81,7 @@ fun ProfileInfoContent(navHostController: NavHostController,
             Spacer(modifier = Modifier.weight(1f))
             DefaultIconButton(
                 modifier = Modifier,
-                title = "EDITAR TEXTO",
+                title = "EDITAR PERFIL",
                 icon = Icons.Default.Edit,
                 onClick = {
                     if(viewModel.user != null){
@@ -106,7 +106,7 @@ fun ProfileInfoContent(navHostController: NavHostController,
         Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .fillMaxHeight(0.7f)
+                .fillMaxHeight(0.6f)
                 .padding(horizontal = 35.dp, vertical = 100.dp),
             colors= CardDefaults.cardColors(containerColor = Color.White),
             elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
