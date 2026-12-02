@@ -9,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import ec.com.pablorcruh.indriveapp.presentation.screens.profile.update.components.ProfileUpdateContent
+import ec.com.pablorcruh.indriveapp.presentation.screens.profile.update.components.UpdateUser
 
 @Composable
 fun ProfileUpdateScreen(
@@ -23,5 +24,5 @@ fun ProfileUpdateScreen(
             paddingValues
         )
     }
-
+    UpdateUser(navHostController = navHostController)
 }

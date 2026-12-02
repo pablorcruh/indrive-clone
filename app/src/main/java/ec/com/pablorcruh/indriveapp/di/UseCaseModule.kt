@@ -5,12 +5,15 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import ec.com.pablorcruh.indriveapp.domain.repository.AuthRepository
+import ec.com.pablorcruh.indriveapp.domain.repository.UserRepository
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.AuthUseCases
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.GetSessionUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.LoginUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.LogoutUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.RegisterUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.SaveSessionUseCase
+import ec.com.pablorcruh.indriveapp.domain.usecases.user.UserUpdateUseCase
+import ec.com.pablorcruh.indriveapp.domain.usecases.user.UserUseCases
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -25,5 +28,12 @@ object UseCaseModule {
         saveSession = SaveSessionUseCase(authRepository),
         getSession = GetSessionUseCase(authRepository),
         logout = LogoutUseCase(authRepository)
+    )
+
+    @Provides
+    fun providesUserUseCases(
+        userRepository: UserRepository
+    ) = UserUseCases(
+        update = UserUpdateUseCase(userRepository)
     )
 }

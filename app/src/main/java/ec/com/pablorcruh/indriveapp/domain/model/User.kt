@@ -17,7 +17,7 @@ data class User(
     val lastname: String,
 
     @SerializedName("email")
-    val email: String,
+    val email: String? = null,
 
     @SerializedName("phone")
     val phone: String,
@@ -36,6 +36,7 @@ data class User(
 
 ): Serializable{
     fun toJson(): String = Gson().toJson(User(
+        id = id,
         name = name ,
         lastname = lastname,
         email = email,

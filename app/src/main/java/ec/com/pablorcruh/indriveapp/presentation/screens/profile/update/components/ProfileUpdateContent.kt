@@ -85,7 +85,7 @@ fun ProfileUpdateContent(
                 title = "ACTUALIZAR USUARIO",
                 icon = Icons.Default.Edit,
                 onClick = {
-
+                    viewModel.update()
                 }
             )
         }

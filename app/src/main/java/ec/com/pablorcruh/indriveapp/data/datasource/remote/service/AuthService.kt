@@ -1,7 +1,6 @@
 package ec.com.pablorcruh.indriveapp.data.datasource.remote.service
 
 import ec.com.pablorcruh.indriveapp.data.datasource.remote.service.dto.LoginRequest
-import ec.com.pablorcruh.indriveapp.data.datasource.remote.service.dto.RegisterRequest
 import ec.com.pablorcruh.indriveapp.domain.model.AuthResponse
 import ec.com.pablorcruh.indriveapp.domain.model.User
 import retrofit2.Response
