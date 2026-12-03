@@ -87,4 +87,5 @@ dependencies {
 
     implementation(libs.coil.compose)
     implementation(libs.coil.network)
+    implementation(libs.apache.commons)
 }

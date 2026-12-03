@@ -5,6 +5,7 @@ import android.content.Intent
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +28,8 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -43,6 +46,7 @@ import coil3.compose.AsyncImage
 import ec.com.pablorcruh.indriveapp.R
 import ec.com.pablorcruh.indriveapp.presentation.components.DefaultIconButton
 import ec.com.pablorcruh.indriveapp.presentation.components.DefaultTextField
+import ec.com.pablorcruh.indriveapp.presentation.components.DialogCapturePicture
 import ec.com.pablorcruh.indriveapp.presentation.screens.profile.update.ProfileUpdateViewModel
 
 @Composable
@@ -54,6 +58,16 @@ fun ProfileUpdateContent(
     val activity = LocalActivity.current as? Activity
 
     val state = viewModel.state
+
+    viewModel.resultingActivityHandler.handle()
+
+    var dialogState =  remember{ mutableStateOf(false) }
+
+    DialogCapturePicture(
+        status = dialogState,
+        takePhoto = { viewModel.takePhoto() },
+        pickImage = { viewModel.pickImage() }
+    )
 
     Box(
         modifier = Modifier
@@ -104,24 +118,33 @@ fun ProfileUpdateContent(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ){
-                Box(
-                    modifier = Modifier
-                        .size(115.dp)
-                        .clip(CircleShape)
-                ){
-                    if(!viewModel.user?.image.isNullOrBlank()){
-                        AsyncImage(
-                            model=viewModel.user?.image,
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop
-                        )
-                    }else{
-                        Image(
-                            painter= painterResource(R.drawable.user_image),
-                            contentDescription = null
-                        )
-                    }
+                if(!state.image.isNullOrBlank()){
+                    AsyncImage(
+                        modifier = Modifier
+                            .size(130.dp)
+                            .clip(CircleShape)
+                            .align(Alignment.CenterHorizontally)
+                            .clickable{
+                            dialogState.value = true
+                        },
+                        model= state.image,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop
+                    )
+                }else{
+                    Image(
+                        modifier = Modifier
+                            .size(130.dp)
+                            .clip(CircleShape)
+                            .align(Alignment.CenterHorizontally)
+                            .clickable{
+                            dialogState.value = true
+                        },
+                        painter= painterResource(R.drawable.user_image),
+                        contentDescription = null
+                    )
                 }
+                Spacer(modifier = Modifier.height(20.dp))
                 DefaultTextField(
                     modifier = Modifier,
                     value = state.name,
