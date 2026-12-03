@@ -11,22 +11,22 @@ data class User(
     val id: Long? = null,
 
     @SerializedName("name")
-    val name: String,
+    var name: String,
 
     @SerializedName("lastname")
-    val lastname: String,
+    var lastname: String,
 
     @SerializedName("email")
     val email: String? = null,
 
     @SerializedName("phone")
-    val phone: String,
+    var phone: String,
 
     @SerializedName("notification_token")
     val notificationToken: String? = null,
 
     @SerializedName("image")
-    val image: String? = null,
+    var image: String? = null,
 
     @SerializedName("roles")
     val roles: List<Role>? = null,

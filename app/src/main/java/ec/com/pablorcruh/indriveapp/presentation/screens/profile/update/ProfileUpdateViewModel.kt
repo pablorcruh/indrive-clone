@@ -10,6 +10,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import ec.com.pablorcruh.indriveapp.domain.model.User
+import ec.com.pablorcruh.indriveapp.domain.usecases.auth.AuthUseCases
 import ec.com.pablorcruh.indriveapp.domain.usecases.user.UserUseCases
 import ec.com.pablorcruh.indriveapp.domain.util.Resource
 import ec.com.pablorcruh.indriveapp.presentation.screens.profile.update.mapper.toUser
@@ -21,6 +22,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class ProfileUpdateViewModel @Inject constructor(
+    private val authUsecases: AuthUseCases,
     private val userUsecases: UserUseCases,
     private val savedStateHandle: SavedStateHandle,
     @ApplicationContext private val context: Context
@@ -107,4 +109,8 @@ class ProfileUpdateViewModel @Inject constructor(
         }
     }
 
+
+    fun updateUserSession(userResponse: User) = viewModelScope.launch {
+        authUsecases.updateSession(userResponse)
+    }
 }

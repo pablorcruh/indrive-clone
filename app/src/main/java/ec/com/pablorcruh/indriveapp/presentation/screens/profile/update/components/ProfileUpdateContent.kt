@@ -61,7 +61,7 @@ fun ProfileUpdateContent(
 
     viewModel.resultingActivityHandler.handle()
 
-    var dialogState =  remember{ mutableStateOf(false) }
+    val dialogState =  remember{ mutableStateOf(false) }
 
     DialogCapturePicture(
         status = dialogState,

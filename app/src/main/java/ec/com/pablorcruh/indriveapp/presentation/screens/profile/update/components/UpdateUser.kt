@@ -21,7 +21,7 @@ fun UpdateUser(
             DefaultProgressBar()
         }
         is Resource.Success -> {
-            viewModel.update()
+            viewModel.updateUserSession(response.data)
             Toast.makeText(context, "La informacion se actualizo", Toast.LENGTH_LONG).show()
         }
         is Resource.Failure -> {

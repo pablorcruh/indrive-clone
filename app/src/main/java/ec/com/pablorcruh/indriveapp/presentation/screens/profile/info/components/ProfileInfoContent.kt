@@ -118,23 +118,25 @@ fun ProfileInfoContent(navHostController: NavHostController,
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ){
-                Box(
-                    modifier = Modifier
-                        .size(115.dp)
-                        .clip(CircleShape)
-                ){
-                    if(!viewModel.user?.image.isNullOrBlank()){
-                        AsyncImage(
-                            model=viewModel.user?.image,
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop
-                        )
-                    }else{
-                        Image(
-                            painter= painterResource(R.drawable.user_image),
-                            contentDescription = null
-                        )
-                    }
+                if(!viewModel.user?.image.isNullOrBlank()){
+                    AsyncImage(
+                        modifier = Modifier
+                            .size(120.dp)
+                            .clip(CircleShape)
+                            .align(Alignment.CenterHorizontally),
+                        model=viewModel.user?.image,
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop
+                    )
+                }else{
+                    Image(
+                        modifier = Modifier
+                            .size(120.dp)
+                            .clip(CircleShape)
+                            .align(Alignment.CenterHorizontally),
+                        painter= painterResource(R.drawable.user_image),
+                        contentDescription = null
+                    )
                 }
                 Text(
                     text = "${viewModel.user?.name} ${viewModel.user?.lastname}",
