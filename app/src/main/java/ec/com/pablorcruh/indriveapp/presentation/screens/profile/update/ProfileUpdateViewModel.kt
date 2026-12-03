@@ -46,7 +46,23 @@ class ProfileUpdateViewModel @Inject constructor(
     var file: File? = null
     val resultingActivityHandler= ResultingActivityHandler()
 
+
+    fun onSubmitUpdate(){
+        if(file == null){
+            update()
+        }else{
+            updateWithImage()
+        }
+    }
+
+    fun updateWithImage() = viewModelScope.launch {
+        updateResponse = Resource.Loading
+        val result = userUsecases.update(user.id.toString(), state.toUser(), file)
+        updateResponse = result
+    }
+
     fun update() = viewModelScope.launch {
+        updateResponse = Resource.Loading
         val result =userUsecases.update(user.id.toString(), state.toUser(), null)
         updateResponse = result
     }
