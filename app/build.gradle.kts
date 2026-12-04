@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -7,9 +9,16 @@ plugins {
     alias(libs.plugins.hilt)
 }
 
+val localProps = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) {
+        file.inputStream().use { load(it) }
+    }
+}
+
 android {
     namespace = "ec.com.pablorcruh.indriveapp"
-    compileSdk = 35
+    compileSdk = 36
     testOptions {
         unitTests {
             isIncludeAndroidResources = true
@@ -19,11 +28,15 @@ android {
     defaultConfig {
         applicationId = "ec.com.pablorcruh.indriveapp"
         minSdk = 24
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        manifestPlaceholders["MAPS_API_KEY"] =
+            localProps.getProperty("MAPS_API_KEY")
+                ?: System.getenv("MAPS_API_KEY")
+                        ?: ""
     }
 
     buildTypes {
@@ -88,4 +101,7 @@ dependencies {
     implementation(libs.coil.compose)
     implementation(libs.coil.network)
     implementation(libs.apache.commons)
+    implementation(libs.google.maps.compose)
+    implementation(libs.google.maps.service)
+    implementation(libs.google.location.service)
 }
