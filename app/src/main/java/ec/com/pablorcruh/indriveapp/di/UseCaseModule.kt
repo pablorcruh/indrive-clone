@@ -5,6 +5,7 @@ import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import ec.com.pablorcruh.indriveapp.domain.repository.AuthRepository
+import ec.com.pablorcruh.indriveapp.domain.repository.LocationRepository
 import ec.com.pablorcruh.indriveapp.domain.repository.UserRepository
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.AuthUseCases
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.GetSessionUseCase
@@ -13,6 +14,8 @@ import ec.com.pablorcruh.indriveapp.domain.usecases.auth.LogoutUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.RegisterUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.SaveSessionUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.UpdateSessionUseCase
+import ec.com.pablorcruh.indriveapp.domain.usecases.location.GetLocationUpdatesUseCase
+import ec.com.pablorcruh.indriveapp.domain.usecases.location.LocationUsesCases
 import ec.com.pablorcruh.indriveapp.domain.usecases.user.UserUpdateUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.user.UserUseCases
 
@@ -37,5 +40,10 @@ object UseCaseModule {
         userRepository: UserRepository
     ) = UserUseCases(
         update = UserUpdateUseCase(userRepository)
+    )
+
+    @Provides
+    fun providesLocationUseCases(locationRepository: LocationRepository) = LocationUsesCases(
+        getLocationUpdate = GetLocationUpdatesUseCase(locationRepository)
     )
 }
