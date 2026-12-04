@@ -66,6 +66,7 @@ fun ClientHomeScreen(navHostController: NavHostController = rememberNavControlle
 
     ModalNavigationDrawer(
         drawerState = drawerState,
+        gesturesEnabled = false,
         drawerContent  = {
             ModalDrawerSheet{
                 Spacer(modifier = Modifier.height(16.dp))
