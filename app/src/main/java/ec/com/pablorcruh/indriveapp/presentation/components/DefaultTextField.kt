@@ -27,7 +27,8 @@ fun DefaultTextField(
     icon: ImageVector,
     onValueChange: (value: String) -> Unit,
     keyboardType: KeyboardType = KeyboardType.Text,
-    hiddenText: Boolean = false
+    hiddenText: Boolean = false,
+    enabled: Boolean = true
 ){
     Box(
         modifier = modifier
@@ -45,6 +46,7 @@ fun DefaultTextField(
             label = {
                 Text(text = label)
             },
+            enabled = enabled,
             leadingIcon = {
                 Icon(
                     imageVector = icon,
