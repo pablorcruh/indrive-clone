@@ -1,6 +1,8 @@
 package ec.com.pablorcruh.indriveapp.di
 
 import android.content.Context
+import com.google.android.libraries.places.api.Places
+import com.google.android.libraries.places.api.net.PlacesClient
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -18,4 +20,8 @@ object LocationModule {
     fun providesLocationDatasource(@ApplicationContext context: Context): LocationDataSource{
         return LocationDataSource(context)
     }
+
+    @Provides
+    @Singleton
+    fun providesPlaceClient(@ApplicationContext context: Context): PlacesClient = Places.createClient(context)
 }

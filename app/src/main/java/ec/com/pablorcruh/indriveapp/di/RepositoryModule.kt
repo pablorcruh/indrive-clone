@@ -1,5 +1,6 @@
 package ec.com.pablorcruh.indriveapp.di
 
+import com.google.android.libraries.places.api.net.PlacesClient
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -29,7 +30,10 @@ object RepositoryModule {
     }
 
     @Provides
-    fun providesLocationRepository(locationDataSource: LocationDataSource): LocationRepository{
-        return LocationRepositoryImpl(locationDataSource)
+    fun providesLocationRepository(
+        locationDataSource: LocationDataSource,
+        placesClient: PlacesClient
+        ): LocationRepository{
+        return LocationRepositoryImpl(locationDataSource, placesClient)
     }
 }

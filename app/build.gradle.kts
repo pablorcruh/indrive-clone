@@ -16,8 +16,16 @@ val localProps = Properties().apply {
     }
 }
 
+val mapsApiKey: String = localProps.getProperty("MAPS_API_KEY")
+    ?: System.getenv("MAPS_API_KEY")
+    ?: ""
+
+
 android {
     namespace = "ec.com.pablorcruh.indriveapp"
+    buildFeatures {
+        buildConfig = true
+    }
     compileSdk = 36
     testOptions {
         unitTests {
@@ -33,10 +41,8 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        manifestPlaceholders["MAPS_API_KEY"] =
-            localProps.getProperty("MAPS_API_KEY")
-                ?: System.getenv("MAPS_API_KEY")
-                        ?: ""
+        manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
+        buildConfigField("String", "MAPS_API_KEY", "\"$mapsApiKey\"")
     }
 
     buildTypes {
@@ -104,4 +110,5 @@ dependencies {
     implementation(libs.google.maps.compose)
     implementation(libs.google.maps.service)
     implementation(libs.google.location.service)
+    implementation(libs.google.libraries.places)
 }

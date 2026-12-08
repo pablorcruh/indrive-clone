@@ -25,6 +25,7 @@ commons-version = "2.7"
 maps-compose-version = "7.0.0"
 service-maps-version = "18.2.0"
 services-location-version = "21.3.0"
+places-version = "3.5.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -71,6 +72,7 @@ apache-commons = {module = "commons-io:commons-io", version.ref= "commons-versio
 google-maps-compose = {module = "com.google.maps.android:maps-compose", version.ref = "maps-compose-version"}
 google-maps-service = {module = "com.google.android.gms:play-services-maps", version.ref="service-maps-version"}
 google-location-service = {module = "com.google.android.gms:play-services-location", version.ref="services-location-version"}
+google-libraries-places = {module = "com.google.android.libraries.places:places", version.ref="places-version"}
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

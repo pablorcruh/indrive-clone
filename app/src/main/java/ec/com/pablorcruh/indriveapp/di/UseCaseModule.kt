@@ -15,6 +15,8 @@ import ec.com.pablorcruh.indriveapp.domain.usecases.auth.RegisterUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.SaveSessionUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.auth.UpdateSessionUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.location.GetLocationUpdatesUseCase
+import ec.com.pablorcruh.indriveapp.domain.usecases.location.GetPlaceDetailsUseCase
+import ec.com.pablorcruh.indriveapp.domain.usecases.location.GetPlacePredictionUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.location.LocationUsesCases
 import ec.com.pablorcruh.indriveapp.domain.usecases.user.UserUpdateUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.user.UserUseCases
@@ -44,6 +46,8 @@ object UseCaseModule {
 
     @Provides
     fun providesLocationUseCases(locationRepository: LocationRepository) = LocationUsesCases(
-        getLocationUpdate = GetLocationUpdatesUseCase(locationRepository)
+        getLocationUpdate = GetLocationUpdatesUseCase(locationRepository),
+        getPlacePrediction = GetPlacePredictionUseCase(locationRepository),
+        getPlaceDetails = GetPlaceDetailsUseCase(locationRepository)
     )
 }
