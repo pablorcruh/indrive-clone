@@ -18,18 +18,25 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Money
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.LocationOn
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.BottomSheetScaffold
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetScaffoldState
 import androidx.compose.runtime.Composable
@@ -41,14 +48,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -64,6 +74,7 @@ import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
 import com.google.maps.android.compose.rememberCameraPositionState
 import ec.com.pablorcruh.indriveapp.R
+import ec.com.pablorcruh.indriveapp.presentation.components.DefaultButton
 import ec.com.pablorcruh.indriveapp.presentation.components.DefaultTextField
 import ec.com.pablorcruh.indriveapp.presentation.screens.client.mapSearcher.ClientMapSearcherViewModel
 import kotlinx.coroutines.delay
@@ -77,11 +88,13 @@ fun ClientMapSearcherContent(
 ){
     var originQuery by remember{ mutableStateOf("") }
     var destinationQuery by remember{ mutableStateOf("") }
+    var priceQuery by remember{ mutableStateOf("") }
     val context = LocalContext.current
     val location by viewModel.location.collectAsState()
     val cameraPositionState = rememberCameraPositionState()
     var isCameraCentered by remember{ mutableStateOf(false) }
     var showSearchModal by remember { mutableStateOf(false) }
+    var showPriceModal by remember { mutableStateOf(false) }
     var isOriginFocused by remember { mutableStateOf(false) }
     val mapProperties by remember{
         mutableStateOf(
@@ -111,30 +124,35 @@ fun ClientMapSearcherContent(
                     Card(
                         modifier = Modifier
                             .padding(
-                                start = 20.dp,
-                                end = 20.dp
+                                top = 15.dp,
+                                start = 30.dp,
+                                end = 30.dp
                             )
                             .clickable{
                                 isOriginFocused = true
                                 showSearchModal = true
                             },
                         elevation = CardDefaults.cardElevation(
-                            defaultElevation = 6.dp
+                            defaultElevation = 2.dp
                         ),
                         colors = CardDefaults.cardColors(
-                            containerColor = Color.Gray
+                            containerColor = Color(0xFFEEEEEE)
                         )
                     ) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(50.dp)
+                                .height(50.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ){
                             Icon(
-                                imageVector = Icons.Default.Search,
+                                modifier = Modifier.size(30.dp).padding(start =5.dp),
+                                imageVector = Icons.Outlined.Search,
                                 contentDescription = null
                             )
                             Text(
+                                modifier = Modifier.padding(start = 10.dp),
+                                color = Color.Black,
                                 text = originQuery.ifEmpty{"Recoger en:"}
                             )
                         }
@@ -143,34 +161,80 @@ fun ClientMapSearcherContent(
                     Card(
                         modifier = Modifier
                             .padding(
-                                start = 20.dp,
-                                end = 20.dp
+                                start = 30.dp,
+                                end = 30.dp
                             )
                             .clickable{
                                 isOriginFocused = false
                                 showSearchModal = true
                             },
                         elevation = CardDefaults.cardElevation(
-                            defaultElevation = 6.dp
+                            defaultElevation = 2.dp
                         ),
                         colors = CardDefaults.cardColors(
-                            containerColor = Color.Gray
+                            containerColor = Color(0xFFEEEEEE)
                         )
                     ) {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(50.dp)
+                                .height(50.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ){
                             Icon(
-                                imageVector = Icons.Default.Search,
+                                modifier = Modifier.size(30.dp).padding(start = 5.dp),
+                                imageVector = Icons.Outlined.LocationOn,
                                 contentDescription = null
                             )
                             Text(
+                                modifier = Modifier.padding(10.dp),
+                                color = Color.Black,
                                 text = destinationQuery.ifEmpty { "Destino" }
                             )
                         }
                     }
+                    Spacer(modifier = Modifier.height(10.dp) )
+                    Card(
+                        modifier = Modifier
+                            .padding(
+                                start = 30.dp,
+                                end = 30.dp
+                            )
+                            .clickable{
+                                showPriceModal = true
+                            },
+                        elevation = CardDefaults.cardElevation(
+                            defaultElevation = 2.dp
+                        ),
+                        colors = CardDefaults.cardColors(
+                            containerColor = Color(0xFFEEEEEE)
+                        )
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(50.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ){
+                            Icon(
+                                modifier = Modifier.size(30.dp).padding(start = 5.dp),
+                                imageVector = Icons.Outlined.Info,
+                                contentDescription = null
+                            )
+                            Text(
+                                modifier = Modifier.padding(10.dp),
+                                color = Color.Black,
+                                text = priceQuery.ifEmpty { "Ofertar Precio" }
+                            )
+                        }
+                    }
+                    DefaultButton(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(start = 30.dp, end = 30.dp, top = 20.dp),
+                        text = "Buscar Conductor",
+                        onClick = {}
+                    )
                 }
             }
         },
@@ -219,6 +283,18 @@ fun ClientMapSearcherContent(
                         viewModel = viewModel
                     )
                 }
+
+                if(showPriceModal){
+                    PriceModal(
+                        onDismissRequest = {
+                            showPriceModal = false
+                        },
+                        onPriceSelected = { price ->
+                            priceQuery = price
+                            showSearchModal = false
+                        },
+                    )
+                }
             }
         }
     )
@@ -252,22 +328,38 @@ private fun PlaceSearchModal(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .fillMaxWidth(fraction = 0.9f)
+                .fillMaxWidth(fraction = 0.75f)
                 .background(Color.White)
+                .clip(
+                    RoundedCornerShape(
+                        topStart = 30.dp,
+                        topEnd = 30.dp
+                    )
+                )
         ){
             Column(
                 modifier = Modifier.fillMaxSize()
             ){
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(top = 15.dp),
-                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .height(55.dp)
+                            .background(Color.Black),
+                    horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ){
                     Text(
-                        text = "Introduce tu ruta"
+                        modifier = Modifier
+                            .padding(30.dp),
+                        text = "INTRODUCE TU RUTA",
+                        fontSize = 20.sp,
+                        color = Color.White
                     )
                     IconButton(
-                        onClick = onDismissRequest
+                        modifier = Modifier.padding(end=30.dp),
+                        onClick = onDismissRequest,
+                        colors = IconButtonDefaults.iconButtonColors(contentColor = Color.White)
                     ) {
                         Icon(imageVector = Icons.Default.Close, contentDescription = null)
                     }
@@ -275,16 +367,13 @@ private fun PlaceSearchModal(
                 DefaultTextField(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(
-                            if(isOriginFocused) Color.Gray else Color.Transparent
-                        )
                         .focusRequester(
                             if(isOriginFocused) focusRequester else FocusRequester()
                         )
                         .padding(
-                            top = 10.dp,
-                            start = 20.dp,
-                            end = 20.dp
+                            top = 20.dp,
+                            start = 30.dp,
+                            end = 30.dp
                         ),
                     value = originSearchQuery,
                     label = "Recoger en:",
@@ -295,22 +384,19 @@ private fun PlaceSearchModal(
                             searchQueryState.value = it
                         }
                     },
-                    enabled = isOriginFocused
+                    enabled = isOriginFocused,
+                    background = Color(0xFFEEEEEE)
                 )
-                Spacer(modifier = Modifier.height(15.dp))
                 DefaultTextField(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(
-                            if(!isOriginFocused) Color.Gray else Color.Transparent
-                        )
                         .focusRequester(
                             if(!isOriginFocused) focusRequester else FocusRequester()
                         )
                         .padding(
-                            top = 15.dp,
-                            start = 20.dp,
-                            end = 20.dp
+                            top = 20.dp,
+                            start = 30.dp,
+                            end = 30.dp
                         ),
                     value = destinationSearchQuery,
                     label = "Destino",
@@ -321,21 +407,37 @@ private fun PlaceSearchModal(
                             searchQueryState.value = it
                         }
                     },
-                    enabled = !isOriginFocused
+                    enabled = !isOriginFocused,
+                    background = Color(0xFFEEEEEE)
                 )
-                LazyColumn{
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 30.dp, end=30.dp)
+                ){
                     items(placePredictions){prediction ->
-                        Text(
-                            text = prediction.fullText,
+                        Row(
                             modifier = Modifier
-                                .fillMaxSize()
-                                .clickable{
-                                    viewModel.getPlaceDetails(prediction.placeId, isOriginFocused){place ->
-                                        onPlaceSelected(place)
-                                        onDismissRequest()
+                                .fillMaxWidth()
+                                .height(50.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ){
+                            Text(
+                                text = prediction.fullText,
+                                fontSize = 17.sp,
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .clickable{
+                                        viewModel.getPlaceDetails(prediction.placeId, isOriginFocused){place ->
+                                            onPlaceSelected(place)
+                                            onDismissRequest()
+                                        }
                                     }
-                                }
-                        )
+                            )
+                        }
+                        HorizontalDivider(
+                            modifier = Modifier.padding(top = 5.dp),
+                            color =Color(0xFFEEEEEE))
                     }
                 }
             }
@@ -346,6 +448,101 @@ private fun PlaceSearchModal(
             delay(500)
             if(searchQueryState.value == if(isOriginFocused) originSearchQuery else destinationSearchQuery){
                 viewModel.getPlacePredictions(searchQueryState.value)
+            }
+        }
+    }
+}
+
+@SuppressLint("RememberInComposition")
+@Composable
+private fun PriceModal(
+    onDismissRequest: () -> Unit,
+    onPriceSelected: (price: String) -> Unit
+){
+
+    var priceQuery by remember { mutableStateOf("") }
+    val focusRequester = remember { FocusRequester() }
+    val keyboardController = LocalSoftwareKeyboardController.current
+
+    LaunchedEffect(Unit) {
+        focusRequester.requestFocus()
+        keyboardController?.show()
+    }
+
+    Dialog(
+        onDismissRequest =  onDismissRequest,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .fillMaxWidth(fraction = 0.75f)
+                .background(Color.White)
+                .clip(
+                    RoundedCornerShape(
+                        topStart = 30.dp,
+                        topEnd = 30.dp
+                    )
+                )
+        ){
+            Column(
+                modifier = Modifier.fillMaxSize()
+            ){
+                Row(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .height(55.dp)
+                            .background(Color.Black),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ){
+                    Text(
+                        modifier = Modifier
+                            .padding(30.dp),
+                        text = "INTRODUCE TU OFERTA",
+                        fontSize = 20.sp,
+                        color = Color.White
+                    )
+                    IconButton(
+                        modifier = Modifier.padding(end=30.dp),
+                        onClick = onDismissRequest,
+                        colors = IconButtonDefaults.iconButtonColors(contentColor = Color.White)
+                    ) {
+                        Icon(imageVector = Icons.Default.Close, contentDescription = null)
+                    }
+                }
+                DefaultTextField(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(
+                            focusRequester
+                        )
+                        .padding(
+                            top = 20.dp,
+                            start = 30.dp,
+                            end = 30.dp
+                        ),
+                    value = priceQuery,
+                    label = "Valor de Oferta",
+                    icon = Icons.Default.Money,
+                    onValueChange = {
+                        priceQuery = it
+                    },
+                    keyboardType = KeyboardType.Number,
+                    background = Color(0xFFEEEEEE)
+                )
+                Spacer(modifier = Modifier.weight(1f))
+                DefaultButton(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 80.dp, start = 30.dp, end=30.dp),
+                    text = "ASIGNAR PRECIO",
+                    onClick = {
+                        onPriceSelected(priceQuery)
+                        onDismissRequest()
+                    }
+                )
             }
         }
     }

@@ -28,13 +28,14 @@ fun DefaultTextField(
     onValueChange: (value: String) -> Unit,
     keyboardType: KeyboardType = KeyboardType.Text,
     hiddenText: Boolean = false,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    background: Color = Color.White
 ){
     Box(
         modifier = modifier
             .height(55.dp)
             .background(
-                color = Color.White,
+                color = background,
                 shape = RoundedCornerShape(topStart = 15.dp, bottomEnd =15.dp)
             )
     ){
