@@ -45,7 +45,8 @@ class LocationRepositoryImpl(
             listOf(
                 Place.Field.ID,
                 Place.Field.NAME,
-                Place.Field.LAT_LNG
+                Place.Field.LAT_LNG,
+                Place.Field.ADDRESS
             )
         ).build()
         return suspendCancellableCoroutine { continuation ->

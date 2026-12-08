@@ -42,8 +42,10 @@ class ClientMapSearcherViewModel @Inject constructor(
         _placePredictions.value = locationUsesCases.getPlacePrediction(query)
     }
 
-    fun getPlaceDetails(placeId: String) = viewModelScope.launch {
-        _selectedPlace.value = locationUsesCases.getPlaceDetails(placeId)
-        Log.d("ClientMapSearcherViewModel", "${_selectedPlace.value}")
+    fun getPlaceDetails(placeId: String, onPlaceSelected: (place: Place) -> Unit) = viewModelScope.launch {
+        val place = locationUsesCases.getPlaceDetails(placeId)
+        _selectedPlace.value = place
+        onPlaceSelected(place)
+
     }
 }
