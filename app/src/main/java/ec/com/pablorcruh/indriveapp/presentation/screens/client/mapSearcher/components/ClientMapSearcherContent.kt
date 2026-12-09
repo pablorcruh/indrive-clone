@@ -1,7 +1,6 @@
 package ec.com.pablorcruh.indriveapp.presentation.screens.client.mapSearcher.components
 
 import android.annotation.SuppressLint
-import android.util.Log
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
@@ -64,7 +63,10 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavHostController
+import com.google.android.gms.maps.MapsInitializer
+import com.google.android.gms.maps.model.BitmapDescriptor
 import com.google.android.gms.maps.model.CameraPosition
+import com.google.android.gms.maps.model.LatLng
 import com.google.android.gms.maps.model.MapStyleOptions
 import com.google.android.libraries.places.api.model.Place
 import com.google.maps.android.compose.CameraMoveStartedReason
@@ -79,6 +81,7 @@ import ec.com.pablorcruh.indriveapp.R
 import ec.com.pablorcruh.indriveapp.presentation.components.DefaultButton
 import ec.com.pablorcruh.indriveapp.presentation.components.DefaultTextField
 import ec.com.pablorcruh.indriveapp.presentation.screens.client.mapSearcher.ClientMapSearcherViewModel
+import ec.com.pablorcruh.indriveapp.presentation.util.BitmapDescriptorFromVector
 import kotlinx.coroutines.delay
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -99,7 +102,13 @@ fun ClientMapSearcherContent(
     var showPriceModal by remember { mutableStateOf(false) }
     var isOriginFocused by remember { mutableStateOf(false) }
     val originPlace by viewModel.originPlace.collectAsState()
+    val destinationPlace by viewModel.destinationPlace.collectAsState()
     val route by viewModel.route.collectAsState()
+    var isMapReady by remember {mutableStateOf(false)}
+
+    var originMarkerDescriptor by remember{mutableStateOf<BitmapDescriptor?>(null)}
+    var destinationMarkerDescriptor by remember { mutableStateOf<BitmapDescriptor?>(null)}
+    var originMarkerPlace by remember {mutableStateOf<LatLng?>(null)}
 
     val mapProperties by remember{
         mutableStateOf(
@@ -108,6 +117,19 @@ fun ClientMapSearcherContent(
                 isMyLocationEnabled = true,
             )
         )
+    }
+
+    LaunchedEffect(isMapReady) {
+        if (!isMapReady) return@LaunchedEffect
+        MapsInitializer.initialize(context)
+        originMarkerDescriptor = context.BitmapDescriptorFromVector(R.drawable.pin_map_128, 128,128)
+        destinationMarkerDescriptor = context.BitmapDescriptorFromVector(R.drawable.flag_128, 128,128)
+    }
+
+    LaunchedEffect(route){
+        if(route !=null){
+            originMarkerPlace = originPlace?.latLng
+        }
     }
 
     LaunchedEffect(originPlace) {
@@ -263,7 +285,10 @@ fun ClientMapSearcherContent(
                             )
                             .padding(paddingValues),
                         cameraPositionState = cameraPositionState,
-                        properties = mapProperties
+                        properties = mapProperties,
+                        onMapLoaded = {
+                            isMapReady = true
+                        }
                     ){
                         route?.let{routePoints ->
                             Polyline(
@@ -271,18 +296,31 @@ fun ClientMapSearcherContent(
                                 color = Color(0xFFFFE600),
                                 width = 15f
                             )
-
+                            if(originPlace?.latLng != null && destinationPlace?.latLng != null){
+                                if(originMarkerPlace != null){
+                                    Marker(
+                                        icon = originMarkerDescriptor,
+                                        state = MarkerState(position = originMarkerPlace!!)
+                                    )
+                                }
+                                Marker(
+                                    icon = destinationMarkerDescriptor,
+                                    state = MarkerState(position = destinationPlace?.latLng!!)
+                                )
+                            }
                         }
 
                     }
-                    Icon(
-                        modifier = Modifier
-                            .size(50.dp)
-                            .align(alignment = Alignment.Center),
-                        painter = painterResource(R.drawable.pin),
-                        contentDescription = null,
-                        tint = Color.Unspecified
-                    )
+                    if(originMarkerPlace == null){
+                        Icon(
+                            modifier = Modifier
+                                .size(50.dp)
+                                .align(alignment = Alignment.Center),
+                            painter = painterResource(R.drawable.pin),
+                            contentDescription = null,
+                            tint = Color.Unspecified
+                        )
+                    }
                 }
                 checkForMapInteraction(
                     cameraPositionState,
@@ -591,7 +629,6 @@ private fun checkForMapInteraction(
     cameraPositionState: CameraPositionState,
     viewModel: ClientMapSearcherViewModel
 ){
-
     var initialCameraPosition by remember {
         mutableStateOf(cameraPositionState.position)
     }
@@ -610,7 +647,9 @@ private fun checkForMapInteraction(
         if(cameraMovementReason == CameraMoveStartedReason.GESTURE){
             if(newCameraPosition.target != initialCameraPosition.target){
                 //viewModel.isInteractingWithMap = false
-                viewModel.getPlaceFromLatLng(newCameraPosition.target)
+                if(viewModel.route.value == null){
+                    viewModel.getPlaceFromLatLng(newCameraPosition.target)
+                }
             }
         }
         initialCameraPosition = newCameraPosition
