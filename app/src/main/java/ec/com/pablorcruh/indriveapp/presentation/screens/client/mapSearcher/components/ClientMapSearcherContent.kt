@@ -73,6 +73,7 @@ import com.google.maps.android.compose.GoogleMap
 import com.google.maps.android.compose.MapProperties
 import com.google.maps.android.compose.Marker
 import com.google.maps.android.compose.MarkerState
+import com.google.maps.android.compose.Polyline
 import com.google.maps.android.compose.rememberCameraPositionState
 import ec.com.pablorcruh.indriveapp.R
 import ec.com.pablorcruh.indriveapp.presentation.components.DefaultButton
@@ -98,6 +99,7 @@ fun ClientMapSearcherContent(
     var showPriceModal by remember { mutableStateOf(false) }
     var isOriginFocused by remember { mutableStateOf(false) }
     val originPlace by viewModel.originPlace.collectAsState()
+    val route by viewModel.route.collectAsState()
 
     val mapProperties by remember{
         mutableStateOf(
@@ -263,6 +265,14 @@ fun ClientMapSearcherContent(
                         cameraPositionState = cameraPositionState,
                         properties = mapProperties
                     ){
+                        route?.let{routePoints ->
+                            Polyline(
+                                points = routePoints,
+                                color = Color(0xFFFFE600),
+                                width = 15f
+                            )
+
+                        }
 
                     }
                     Icon(
@@ -289,6 +299,9 @@ fun ClientMapSearcherContent(
                                 cameraPositionState.position = CameraPosition.fromLatLngZoom(place.latLng, 14f)
                             }else{
                                 destinationQuery = place .address ?: ""
+                            }
+                            if(!originQuery.isNullOrBlank() && !destinationQuery.isNullOrBlank()){
+                                viewModel.getRoute()
                             }
                             showSearchModal = false
                         },

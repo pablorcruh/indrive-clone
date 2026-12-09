@@ -9,6 +9,7 @@ import dagger.hilt.components.SingletonComponent
 import ec.com.pablorcruh.indriveapp.data.datasource.local.datastore.LocalDatastore
 import ec.com.pablorcruh.indriveapp.data.datasource.local.location.LocationDataSource
 import ec.com.pablorcruh.indriveapp.data.datasource.remote.service.AuthService
+import ec.com.pablorcruh.indriveapp.data.datasource.remote.service.GoogleMapsService
 import ec.com.pablorcruh.indriveapp.data.datasource.remote.service.UserService
 import ec.com.pablorcruh.indriveapp.data.repository.AuthRepositoryImpl
 import ec.com.pablorcruh.indriveapp.data.repository.LocationRepositoryImpl
@@ -34,8 +35,9 @@ object RepositoryModule {
     fun providesLocationRepository(
         locationDataSource: LocationDataSource,
         placesClient: PlacesClient,
-        geocoder: Geocoder
+        geocoder: Geocoder,
+        googleMapsService: GoogleMapsService
         ): LocationRepository{
-        return LocationRepositoryImpl(locationDataSource, placesClient, geocoder)
+        return LocationRepositoryImpl(locationDataSource, placesClient, geocoder, googleMapsService)
     }
 }

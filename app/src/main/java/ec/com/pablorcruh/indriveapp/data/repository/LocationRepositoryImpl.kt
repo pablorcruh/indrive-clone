@@ -8,19 +8,28 @@ import com.google.android.libraries.places.api.model.Place
 import com.google.android.libraries.places.api.net.FetchPlaceRequest
 import com.google.android.libraries.places.api.net.FindAutocompletePredictionsRequest
 import com.google.android.libraries.places.api.net.PlacesClient
+import ec.com.pablorcruh.indriveapp.BuildConfig
 import ec.com.pablorcruh.indriveapp.data.datasource.local.location.LocationDataSource
+import ec.com.pablorcruh.indriveapp.data.datasource.remote.service.GoogleMapsService
+import ec.com.pablorcruh.indriveapp.data.utils.PolylineDrawer
+import ec.com.pablorcruh.indriveapp.domain.model.ComputeRoutesRequest
+import ec.com.pablorcruh.indriveapp.domain.model.LatLngDto
+import ec.com.pablorcruh.indriveapp.domain.model.LocationDto
 import ec.com.pablorcruh.indriveapp.domain.model.PlacePrediction
+import ec.com.pablorcruh.indriveapp.domain.model.Waypoint
 import ec.com.pablorcruh.indriveapp.domain.repository.LocationRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import java.io.IOException
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.coroutines.resumeWithException
 
 class LocationRepositoryImpl(
     private val locationDatasource: LocationDataSource,
     private val placesClient: PlacesClient,
-    private val geocoder: Geocoder
+    private val geocoder: Geocoder,
+    private val googleMapsService: GoogleMapsService
 ): LocationRepository {
     override fun getLocationUpdates(callback: (position: LatLng) -> Unit) {
         locationDatasource.getLocationUpdates(callback)
@@ -86,6 +95,30 @@ class LocationRepositoryImpl(
                 Log.d("LocationRepositoryImpl", "Error ${e.message}")
                 null
             }
+        }
+    }
+
+    override suspend fun getRoute(
+        origin: LatLng,
+        destination: LatLng
+    ): List<LatLng>? {
+        return try{
+            val request = ComputeRoutesRequest(
+                origin = Waypoint(LocationDto(LatLngDto(origin.latitude, origin.longitude))),
+                destination = Waypoint(LocationDto(LatLngDto(destination.latitude, destination.longitude)))
+            )
+            val encoded = googleMapsService.computeRoutes(
+                request = request,
+                apiKey = BuildConfig.MAPS_API_KEY
+            ).routes?.firstOrNull()?.polyline?.encodedPolyline
+
+            //encoded?.let { PolyUtil.decode(it) }
+            encoded?.let{ PolylineDrawer.decodePoly(it) }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Log.e("LocationRepositoryImpl", "Error: ${e.message}", e)
+            null
         }
     }
 }

@@ -18,6 +18,7 @@ import ec.com.pablorcruh.indriveapp.domain.usecases.location.GetLocationUpdatesU
 import ec.com.pablorcruh.indriveapp.domain.usecases.location.GetPlaceDetailsUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.location.GetPlaceFromLatLng
 import ec.com.pablorcruh.indriveapp.domain.usecases.location.GetPlacePredictionUseCase
+import ec.com.pablorcruh.indriveapp.domain.usecases.location.GetRouteUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.location.LocationUsesCases
 import ec.com.pablorcruh.indriveapp.domain.usecases.user.UserUpdateUseCase
 import ec.com.pablorcruh.indriveapp.domain.usecases.user.UserUseCases
@@ -50,6 +51,7 @@ object UseCaseModule {
         getLocationUpdate = GetLocationUpdatesUseCase(locationRepository),
         getPlacePrediction = GetPlacePredictionUseCase(locationRepository),
         getPlaceDetails = GetPlaceDetailsUseCase(locationRepository),
-        getPlaceFromLatLng = GetPlaceFromLatLng(locationRepository)
+        getPlaceFromLatLng = GetPlaceFromLatLng(locationRepository),
+        getRoute = GetRouteUseCase(locationRepository)
     )
 }
