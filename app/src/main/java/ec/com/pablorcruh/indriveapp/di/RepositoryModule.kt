@@ -1,5 +1,6 @@
 package ec.com.pablorcruh.indriveapp.di
 
+import android.location.Geocoder
 import com.google.android.libraries.places.api.net.PlacesClient
 import dagger.Module
 import dagger.Provides
@@ -32,8 +33,9 @@ object RepositoryModule {
     @Provides
     fun providesLocationRepository(
         locationDataSource: LocationDataSource,
-        placesClient: PlacesClient
+        placesClient: PlacesClient,
+        geocoder: Geocoder
         ): LocationRepository{
-        return LocationRepositoryImpl(locationDataSource, placesClient)
+        return LocationRepositoryImpl(locationDataSource, placesClient, geocoder)
     }
 }

@@ -55,6 +55,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -96,6 +97,8 @@ fun ClientMapSearcherContent(
     var showSearchModal by remember { mutableStateOf(false) }
     var showPriceModal by remember { mutableStateOf(false) }
     var isOriginFocused by remember { mutableStateOf(false) }
+    val originPlace by viewModel.originPlace.collectAsState()
+
     val mapProperties by remember{
         mutableStateOf(
             MapProperties(
@@ -103,6 +106,12 @@ fun ClientMapSearcherContent(
                 isMyLocationEnabled = true,
             )
         )
+    }
+
+    LaunchedEffect(originPlace) {
+        originPlace?.let {place ->
+            originQuery = place.address ?: ""
+        }
     }
 
     LaunchedEffect(location) {
@@ -244,23 +253,26 @@ fun ClientMapSearcherContent(
             Box(
                 modifier = Modifier.fillMaxSize()
             ){
-                GoogleMap(
-                    modifier = Modifier
-                        .fillMaxHeight(
-                            fraction = if(viewModel.isInteractingWithMap) 0.95f else 0.6f
-                        )
-                        .padding(paddingValues),
-                    cameraPositionState = cameraPositionState,
-                    properties = mapProperties
-                ){
-                    location.let{position ->
-                        Log.d("ClientMapSearcherContent", "Position: ${position}")
-                        if(position !=null){
-                            Marker(
-                                state = MarkerState(position = position)
+                Box(){
+                    GoogleMap(
+                        modifier = Modifier
+                            .fillMaxHeight(
+                                fraction = if(viewModel.isInteractingWithMap) 0.95f else 0.6f
                             )
-                        }
+                            .padding(paddingValues),
+                        cameraPositionState = cameraPositionState,
+                        properties = mapProperties
+                    ){
+
                     }
+                    Icon(
+                        modifier = Modifier
+                            .size(50.dp)
+                            .align(alignment = Alignment.Center),
+                        painter = painterResource(R.drawable.pin),
+                        contentDescription = null,
+                        tint = Color.Unspecified
+                    )
                 }
                 checkForMapInteraction(
                     cameraPositionState,
@@ -583,6 +595,7 @@ private fun checkForMapInteraction(
         if(cameraMovementReason == CameraMoveStartedReason.GESTURE){
             if(newCameraPosition.target != initialCameraPosition.target){
                 viewModel.isInteractingWithMap = false
+                viewModel.getPlaceFromLatLng(newCameraPosition.target)
             }
         }
         initialCameraPosition = newCameraPosition

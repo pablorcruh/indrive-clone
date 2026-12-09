@@ -1,5 +1,8 @@
 package ec.com.pablorcruh.indriveapp.data.repository
 
+import android.location.Address
+import android.location.Geocoder
+import android.util.Log
 import com.google.android.gms.maps.model.LatLng
 import com.google.android.libraries.places.api.model.Place
 import com.google.android.libraries.places.api.net.FetchPlaceRequest
@@ -8,13 +11,16 @@ import com.google.android.libraries.places.api.net.PlacesClient
 import ec.com.pablorcruh.indriveapp.data.datasource.local.location.LocationDataSource
 import ec.com.pablorcruh.indriveapp.domain.model.PlacePrediction
 import ec.com.pablorcruh.indriveapp.domain.repository.LocationRepository
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlin.coroutines.resume
+import kotlinx.coroutines.withContext
+import java.io.IOException
 import kotlin.coroutines.resumeWithException
 
 class LocationRepositoryImpl(
     private val locationDatasource: LocationDataSource,
-    private val placesClient: PlacesClient
+    private val placesClient: PlacesClient,
+    private val geocoder: Geocoder
 ): LocationRepository {
     override fun getLocationUpdates(callback: (position: LatLng) -> Unit) {
         locationDatasource.getLocationUpdates(callback)
@@ -58,6 +64,28 @@ class LocationRepositoryImpl(
                 .addOnFailureListener {e ->
                     continuation.resumeWithException(e)
                 }
+        }
+    }
+
+    override suspend fun getPlaceFromLatLng(latLng: LatLng): Place? {
+        return withContext(Dispatchers.IO){
+            try{
+                val addresses: List<Address>? = geocoder.getFromLocation(latLng.latitude, latLng.longitude, 1)
+                if(addresses != null && addresses.isNotEmpty()){
+                    val address = addresses[0]
+                    Place
+                        .builder()
+                        .setName(address.featureName ?: "Direccion Desconocida")
+                        .setAddress(address.getAddressLine(0))
+                        .setLatLng(LatLng(address.latitude, address.longitude))
+                        .build()
+                }else{
+                    null
+                }
+            }catch(e: IOException){
+                Log.d("LocationRepositoryImpl", "Error ${e.message}")
+                null
+            }
         }
     }
 }

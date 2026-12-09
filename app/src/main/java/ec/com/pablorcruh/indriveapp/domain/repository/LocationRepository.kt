@@ -11,4 +11,7 @@ interface LocationRepository {
     suspend fun getPlacePrediction(query: String): List<PlacePrediction>
 
     suspend fun getPlaceDetails(placeId: String): Place
+
+    suspend fun getPlaceFromLatLng(latLng: LatLng): Place?
+
 }
