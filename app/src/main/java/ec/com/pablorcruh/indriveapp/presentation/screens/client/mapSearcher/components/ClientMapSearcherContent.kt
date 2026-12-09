@@ -286,6 +286,7 @@ fun ClientMapSearcherContent(
                         onPlaceSelected = { place ->
                             if(isOriginFocused){
                                 originQuery = place .address ?: ""
+                                cameraPositionState.position = CameraPosition.fromLatLngZoom(place.latLng, 14f)
                             }else{
                                 destinationQuery = place .address ?: ""
                             }
@@ -437,6 +438,7 @@ private fun PlaceSearchModal(
                             Text(
                                 text = prediction.fullText,
                                 fontSize = 17.sp,
+                                color = Color.Black,
                                 modifier = Modifier
                                     .fillMaxSize()
                                     .clickable{
@@ -588,13 +590,13 @@ private fun checkForMapInteraction(
 
     val onMapCameraIdle: (cameraPosition: CameraPosition) -> Unit = { newCameraPosition ->
         val cameraMovementReason = cameraPositionState.cameraMoveStartedReason
-        if(newCameraPosition.zoom < initialCameraPosition.zoom) viewModel.isInteractingWithMap = false
-        if(newCameraPosition.zoom > initialCameraPosition.zoom) viewModel.isInteractingWithMap = false
-        if(newCameraPosition.bearing != initialCameraPosition.bearing) viewModel.isInteractingWithMap = false
+        //if(newCameraPosition.zoom < initialCameraPosition.zoom) viewModel.isInteractingWithMap = false
+        //if(newCameraPosition.zoom > initialCameraPosition.zoom) viewModel.isInteractingWithMap = false
+        //if(newCameraPosition.bearing != initialCameraPosition.bearing) viewModel.isInteractingWithMap = false
 
         if(cameraMovementReason == CameraMoveStartedReason.GESTURE){
             if(newCameraPosition.target != initialCameraPosition.target){
-                viewModel.isInteractingWithMap = false
+                //viewModel.isInteractingWithMap = false
                 viewModel.getPlaceFromLatLng(newCameraPosition.target)
             }
         }
@@ -602,11 +604,14 @@ private fun checkForMapInteraction(
     }
 
     LaunchedEffect(cameraPositionState.isMoving) {
-        if(cameraPositionState.isMoving){
-            onCameraMoveStart(cameraPositionState.position)
-        }else{
-            onMapCameraIdle(cameraPositionState.position)
-        }
+        viewModel.isInteractingWithMap= cameraPositionState.isMoving
+        onMapCameraIdle(cameraPositionState.position)
+
+    //if(cameraPositionState.isMoving){
+        //    onCameraMoveStart(cameraPositionState.position)
+        //}else{
+        //    onMapCameraIdle(cameraPositionState.position)
+        //}
     }
 
 
